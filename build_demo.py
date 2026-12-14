@@ -40,7 +40,7 @@ replacements = {
     "Saved from this browser on this server. Opening a project does not contact Gemini.":
         "Saved only in this browser. Clearing site data removes saved copies.",
     "Local rules use English keywords on this server. Selecting Gemini sends request text to Google for classification.":
-        "This demo uses English rules in your browser. Paste text or select a TXT file. The Flask build supports Gemini and PDF or DOCX uploads.",
+        "Local rules run in your browser. When Gemini is available, selecting it sends request text through the Flask server to Google. Use fictional data only.",
 }
 for old, new in replacements.items():
     assert old in page, old

@@ -78,7 +78,9 @@ See [the test report](TEST_REPORT.md) for executed checks and limitations. Tests
 
 ## Render deployment configuration
 
-`render.yaml` specifies the free plan, Python runtime, dependencies, Gunicorn, HTTPS-only history cookies and `/health`. Automatic deploys are off. The blueprint sets `PUBLIC_DEMO=1`, which disables Gemini even when a server key exists. No API key is needed for the demo.
+`render.yaml` specifies the free plan, Python runtime, dependencies, Gunicorn, HTTPS-only history cookies and `/health`. Automatic deploys are off. [Deploy to Render](https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2FNandhakumar-18%2FBriefReady-AI) and enter a restricted replacement `GEMINI_API_KEY` in the Render secret field. `PUBLIC_DEMO=0` permits Gemini. Set it to 1 to disable provider access. The one-worker configuration limits new Gemini analyses to 30 per rolling hour in memory. Restarts reset this limit. Set provider usage restrictions too.
+
+Pages defaults to Local rules and checks the configured Render service at `/api/capabilities`. Only after it reports a key can the user choose Gemini. Pages then sends the request and clarification data through Flask. A configured key does not prove quota or model access. If Render assigns a different hostname, update the server constant in `docs/demo.js` with the verified HTTPS origin and republish. No keys belong in the browser or repository.
 
 Render’s default filesystem is ephemeral. To preserve history across restarts and deploys, use a single service instance with a [persistent disk](https://render.com/docs/disks) and set `HISTORY_PATH` to a writable database path under its mount. The blueprint does not provision paid storage. See [Render’s Flask guide](https://render.com/docs/deploy-flask). Use Gunicorn on Linux and the Flask development server for local Windows testing.
 

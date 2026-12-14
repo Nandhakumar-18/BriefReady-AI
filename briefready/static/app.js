@@ -329,7 +329,10 @@ async function analyze(refining) {
   const timeout = setTimeout(() => abort.abort(),55000);
   try {
     const input = {request,answers:nextAnswers,mode:$("mode").value,receipt:analysis?.receipt};
-    const response = window.briefReadyDemo ? Response.json(window.briefReadyDemo.analyze(input)) : await fetch("/api/analyze",{
+    const response = window.briefReadyDemo && input.mode === "local"
+      ? Response.json(window.briefReadyDemo.analyze(input))
+      : await fetch(window.briefReadyDemo ? window.briefReadyDemo.endpoint : "/api/analyze",{
+      credentials:"omit",redirect:"error",
       method:"POST", headers:{"Content-Type":"application/json"}, signal:abort.signal,
       body:JSON.stringify(input)
     });

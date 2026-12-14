@@ -187,5 +187,28 @@ window.briefReadyDemo = (() => {
     pdf+="xref\n0 "+(objects.length+1)+"\n"+offsets+"trailer\n<< /Size "+(objects.length+1)+" /Root 1 0 R >>\nstartxref\n"+length+"\n%%EOF";
     return new Blob([pdf],{type:"application/pdf"});
   }
-  return {analyze,api};
+  // Only enable the remote engine after the expected Flask service reports a key.
+  // No request text is sent during this check. Local rules remain the default.
+  const server = "https://briefready-ai-nk18-c42ed6.onrender.com";
+  if (typeof location !== "undefined" && location.hostname === "nandhakumar-18.github.io") {
+    const option = document.querySelector('#mode option[value="gemini"]');
+    option.textContent = "Gemini · checking";
+    async function connect(attempt) {
+      try {
+        const response = await fetch(server + "/api/capabilities",{
+          credentials:"omit",redirect:"error",cache:"no-store",signal:AbortSignal.timeout(65000)
+        });
+        const info = await response.json();
+        if (response.ok && info.app === "BriefReady-AI" && info.gemini === true) {
+          option.disabled = false;
+          option.textContent = "Gemini";
+          return;
+        }
+      } catch { /* Keep the browser-only workflow available during startup. */ }
+      option.textContent = "Gemini · offline";
+      if (attempt < 8) setTimeout(()=>connect(attempt+1),20000);
+    }
+    connect(0);
+  }
+  return {analyze,api,endpoint:server+"/api/analyze"};
 })();
