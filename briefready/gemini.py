@@ -58,7 +58,10 @@ scope = explicit features or outputs to deliver. timeline = delivery schedule.
 budget = cost constraints. acceptance = measurable success or approval criteria.
 Use multiple categories if appropriate. Mark unclear true for ambiguous, conditional,
 contradictory, unspecified or subjective requirements. Omit absent topics.
-If no project information is present return an empty findings array."""
+Return a JSON object with one field named findings containing an array of objects.
+Each object must have exactly three fields: category (one of the six lower-case
+names above), quote (string), unclear (JSON boolean). Use at most 60 findings.
+If no project information is present return {"findings": []}."""
 
 
 def extract(sentences, key, model):
@@ -75,7 +78,19 @@ def extract(sentences, key, model):
                 config=types.GenerateContentConfig(
                     system_instruction=INSTRUCTIONS,
                     response_mime_type="application/json",
-                    response_json_schema=Extraction.model_json_schema(),
+                    # Keep field length and array limits in the local Pydantic
+                    # validator. Avoid compiling those bounds into a model grammar.
+                    response_json_schema={
+                        "type": "object", "required": ["findings"],
+                        "properties": {"findings": {"type": "array", "items": {
+                            "type": "object", "required": ["category", "quote", "unclear"],
+                            "properties": {
+                                "category": {"type": "string"},
+                                "quote": {"type": "string"},
+                                "unclear": {"type": "boolean"},
+                            },
+                        }}},
+                    },
                     max_output_tokens=10000,
                 ),
             )
@@ -101,6 +116,12 @@ def extract(sentences, key, model):
             reason = "Google denied Gemini access. Check API permissions and key restrictions."
         elif code == 404:
             reason = "The configured Gemini model is unavailable for this project."
+        elif "api key" in detail or "api_key" in detail or "credential" in detail:
+            reason = "Gemini reported a credential problem. Check the server key."
+        elif "failed_precondition" in detail:
+            reason = "The Gemini project does not meet Google's access requirements."
+        elif "schema" in detail or "constraint" in detail:
+            reason = "Gemini rejected the output schema."
         elif code == 400:
             reason = "Gemini rejected the request format or project configuration."
         elif isinstance(exc, ValidationError):
