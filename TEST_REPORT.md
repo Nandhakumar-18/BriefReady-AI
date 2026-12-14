@@ -14,6 +14,7 @@
 | Public demo safeguards on 14 December | **60 passed in 18.49 seconds** with an additional check that public mode disables live provider calls |
 | Python dependency consistency | pip check reported no broken requirements |
 | JavaScript parsing | node --check completed for app.js and projects.js |
+| Browser demo adapter | 4 passed via `node --test tests/demo.test.cjs` on 14 December. Covers three sample scores, refinement, opt-in storage, deletion and PDF byte structure |
 
 The three failures had one cause. A generic high-priority question could precede a conflict about payment scope, budget or a deadline. The sort now puts conflicts first, then other high-priority items, then medium-priority items. The original assertions passed after the correction. Five additional cases cover unassigned vague wording, full coverage, malformed Unicode, PDF worker timeout and unavailable history storage.
 

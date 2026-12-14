@@ -1,5 +1,9 @@
 # BriefReady AI architecture
 
+## Public browser demo
+
+GitHub Pages serves the contents of `docs/`. The static build reuses the dashboard, samples, Python topic definitions and regular expressions. A JavaScript adapter performs local analysis, UTF-8 TXT import, consent-based browser storage and PDF export without sending the client request to a backend. The following architecture describes the full Flask project.
+
 ## Request path
 
 ```text

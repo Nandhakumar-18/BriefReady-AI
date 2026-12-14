@@ -1,0 +1,237 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BriefReady AI · Requirement workspace</title>
+  <link rel="icon" href="./static/mark.svg">
+  <link rel="stylesheet" href="./static/style.css">
+  <script src="./rules.js" defer></script>
+  <script src="./demo.js" defer></script>
+  <script src="./static/app.js" defer></script>
+  <script src="./static/projects.js" defer></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M3 15v5h18v-5"/></symbol>
+
+<symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2-5M3 3v5h5m4 0v5l3 2"/></symbol>
+
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5-7 5z"/></symbol>
+
+<symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+
+<symbol id="i-help" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4.5 2.6Q12 12.4 12 14m0 3h.01"/></symbol>
+
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16q0 2 2 2h12q2 0 2-2V8zm0 0v6h6M8 12h8m-8 4h6"/></symbol>
+
+<symbol id="i-paste" viewBox="0 0 24 24"><path d="M9 5H6q-2 0-2 2v13q0 2 2 2h12q2 0 2-2V7q0-2-2-2h-3M9 3h6v4H9z"/></symbol>
+
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M10 4q1 9 8 9-7 0-8 9-1-9-8-9 7 0 8-9ZM19 2v6m-3-3h6M4 3v3M2.5 4.5h3"/></symbol>
+
+<symbol id="i-gauge" viewBox="0 0 24 24"><path d="M3 18a10 10 0 1 1 18 0H3zm9-4 5-6M5 12h1m6-7v1m7 6h-1"/></symbol>
+
+<symbol id="i-info" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v5m0-9h.01"/></symbol>
+
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0m-14 0 3 3 5-6"/></symbol>
+
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="m10.3 4-8 14a2 2 0 0 0 1.7 3h16a2 2 0 0 0 1.7-3l-8-14a2 2 0 0 0-3.4 0M12 10v4m0 3h.01"/></symbol>
+
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M8 12h8"/></symbol>
+
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8 12l3 3 5-6"/></symbol>
+
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+
+<symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></symbol>
+
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5"/></symbol>
+
+<symbol id="i-list" viewBox="0 0 24 24"><path d="m3 6 1.5 1.5L7 4m3 2h11M3 12l1.5 1.5L7 10m3 2h11M3 18l1.5 1.5L7 16m3 2h11"/></symbol>
+
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="m16 4 4 4M3 21l5-1L21 7a2.8 2.8 0 0 0-4-4L4 16z"/></symbol>
+
+<symbol id="i-example" viewBox="0 0 24 24"><path d="M3 6h11M3 11h8M3 16h5M17 9q1 6 6 6-5 0-6 6-1-6-6-6 5 0 6-6Z"/></symbol>
+
+</svg>
+<header><nav class="wrap">
+  <a class="brand" href="./" aria-label="BriefReady AI home"><img src="./static/mark.svg" alt="">BriefReady<span>AI</span></a>
+  <span class="workspace"><svg class="icon" aria-hidden="true"><use href="#i-grid"></use></svg> Workspace</span>
+  <button id="history" aria-label="Project history"><svg class="icon" aria-hidden="true"><use href="#i-history"></use></svg> <span>History</span></button>
+  <div class="spacer"></div>
+  <label class="mode"><span class="dot"></span>
+    <select id="mode" aria-label="Analysis engine">
+      <option value="gemini" disabled>Gemini · Flask only</option>
+      <option value="local" selected>Local rules</option>
+    </select><svg class="icon" aria-hidden="true"><use href="#i-down"></use></svg>
+  </label>
+  <button id="help" aria-label="How it works"><svg class="icon" aria-hidden="true"><use href="#i-help"></use></svg> <span>How it works</span></button>
+</nav></header>
+<main class="wrap">
+  <p class="demo-note">Browser demo · Use fictional data only. <a href="https://github.com/Nandhakumar-18/BriefReady-AI">View Flask source</a></p>
+  <section class="hero" id="hero">
+    <div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg> Requirement engineering</div>
+    <h1>From request to <span>ready brief.</span></h1>
+    <p>Turn client messages into clear requirements and an actionable project brief.</p>
+  </section>
+  <div id="result-head" hidden>
+    <h1 tabindex="-1" id="analysis-title">Request analysis</h1>
+    <div class="actions">
+      <button id="save"><svg class="icon" aria-hidden="true"><use href="#i-save"></use></svg> Save project</button>
+      <button class="secondary" id="new"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg> New request</button>
+    </div>
+  </div>
+  <div id="notice" role="alert" hidden></div>
+  <div id="dashboard">
+    <section class="card input" id="input">
+      <div class="title">
+        <h2><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-doc"></use></svg></span>Client request</h2>
+        <button id="sample"><svg class="icon" aria-hidden="true"><use href="#i-example"></use></svg> Examples <svg class="icon" aria-hidden="true"><use href="#i-down"></use></svg></button>
+      </div>
+      <div class="editor">
+        <textarea id="request" maxlength="8000" aria-label="Client request" placeholder="Paste a client email, message, or project description here…" spellcheck="false" autocomplete="off"></textarea>
+        <div class="tools">
+          <div class="actions">
+            <button id="upload"><svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg> Upload file</button>
+            <input id="file" type="file" accept=".txt" hidden>
+            <button id="paste"><svg class="icon" aria-hidden="true"><use href="#i-paste"></use></svg> Paste</button>
+            <button id="clear" hidden><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg> Clear</button>
+          </div>
+          <span id="counter">0 / 8,000</span>
+        </div>
+      </div>
+      <div id="file-note" role="status">TXT up to 2 MB · PDF and DOCX import available in Flask</div>
+      <button class="primary" id="analyze"><svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg> Analyze request <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+      <p class="hint"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg> <span id="privacy"></span></p>
+    </section>
+    <aside>
+      <section class="card readiness">
+        <div class="title"><h2><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-gauge"></use></svg></span>Project readiness</h2>
+          <button class="muted" id="info" aria-label="How readiness is scored" title="How readiness is scored"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg></button>
+        </div>
+        <div class="meter">
+          <svg viewBox="0 0 244 127" aria-hidden="true">
+            <path id="track" d="M14 122a108 108 0 0 1 216 0" pathLength="100"/>
+            <path id="progress" d="M14 122a108 108 0 0 1 216 0" pathLength="100" stroke-dasharray="0 100"/>
+            <g id="ticks"></g>
+          </svg>
+          <div class="value"><strong id="score">—</strong><span>/ 100</span></div>
+          <div id="rating">Awaiting analysis</div>
+        </div>
+        <div class="stats">
+        
+          <div><span class="Confirmed"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>Confirmed <b id="Confirmed">—</b></div>
+        
+          <div><span class="Unclear"><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg></span>Unclear <b id="Unclear">—</b></div>
+        
+          <div><span class="Missing"><svg class="icon" aria-hidden="true"><use href="#i-minus"></use></svg></span>Missing <b id="Missing">—</b></div>
+        
+        </div>
+        <details id="breakdown" hidden open>
+          <summary>Readiness by category</summary>
+          <div id="bars"></div>
+        </details>
+      </section>
+      <section class="card source" id="source-panel" hidden>
+        <div class="title"><h2><svg class="icon" aria-hidden="true"><use href="#i-doc"></use></svg> Original request</h2><button id="edit"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg> Edit</button></div>
+        <div id="source" tabindex="0" aria-label="Original request text"></div>
+        <button id="clear-mark" hidden>Clear highlight</button>
+      </section>
+    </aside>
+    <section id="results" class="card" hidden>
+      <div class="tabs" aria-label="Analysis sections">
+        <button data-tab="requirements">Requirements</button>
+        <button data-tab="clarifications">Clarifications <span id="badge"></span></button>
+        <button data-tab="deliverables">Deliverables</button>
+        <button data-tab="brief">Project brief</button>
+      </div>
+      <div id="warnings" hidden></div>
+      <section id="requirements" class="pane">
+        <h2>Requirement review</h2>
+        <p>Select a quote to highlight its source. Only priorities you approve appear in exports. Approval does not resolve uncertainty.</p>
+        <div id="rows"></div>
+      </section>
+      <section id="clarifications" class="pane" hidden>
+        <h2>Client clarifications</h2>
+        <p>Enter the client’s complete answer for each topic. It replaces that topic’s earlier details. Leave unanswered fields blank.</p>
+        <div id="questions"></div>
+        <button class="primary" id="refine"><svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg> Refine brief</button>
+      </section>
+      <section id="deliverables" class="pane" hidden><h2>Deliverables checklist</h2>
+        <p>Review the requested scope. Resolve unclear items before committing to them.</p>
+        <div id="tasks"></div>
+      </section>
+      <section id="brief" class="pane" hidden>
+        <div class="title"><h2>Project brief</h2><div class="actions">
+          <button id="copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg> Copy</button>
+          <button id="download"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg> TXT</button>
+          <button class="secondary" id="pdf"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg> Download PDF</button>
+        </div></div>
+        <p id="draft-note">Edit the text below. Manual edits do not change verified evidence or the score.</p>
+        <textarea id="draft" aria-label="Editable project brief" maxlength="64000" spellcheck="false" autocomplete="off"></textarea>
+        <div id="appendix"></div>
+      </section>
+    </section>
+  </div>
+  <footer><span>BriefReady AI</span> <span>Evidence-grounded requirement analysis</span></footer>
+</main>
+<dialog id="examples" aria-labelledby="examples-title">
+  <div class="title"><h2 id="examples-title">Try a sample request</h2><button data-close aria-label="Close samples"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button></div>
+  <p>Choose a fictional client message to explore the workflow.</p>
+  <div id="sample-list"></div>
+</dialog>
+<dialog id="save-dialog" aria-labelledby="save-title">
+  <div class="title"><h2 id="save-title">Save project</h2><button data-close aria-label="Cancel save"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button></div>
+  <form id="save-form">
+    <label for="project-name">Project name</label>
+    <input id="project-name" maxlength="90" required autocomplete="off" placeholder="e.g. Studio website">
+    <p>This saves the request, analysis, applied answers, approved priorities, checklist and draft in browser storage. The original file is excluded.</p>
+    <p>Anyone using this browser profile can open it. Clearing site data deletes these copies. Use fictional examples only. Only save content you have permission to store.</p>
+    <label class="consent"><input type="checkbox" id="consent" required>I agree to save this example in this browser.</label>
+    <div role="alert" id="save-error"></div>
+    <button class="primary" id="confirm-save">Save to history</button>
+  </form>
+</dialog>
+<dialog id="history-dialog" aria-labelledby="history-title">
+  <div class="title"><h2 id="history-title">Project history</h2><button data-close aria-label="Close history"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button></div>
+  <p>Saved only in this browser. Clearing site data removes saved copies.</p>
+  <div id="history-items" aria-live="polite"></div>
+  <div role="alert" id="history-error"></div>
+</dialog>
+<dialog id="guide" aria-labelledby="guide-title">
+  <div class="title"><h2 id="guide-title">How it works</h2><button id="close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button></div>
+  <div id="intro">
+    <p><b>1. Paste or upload.</b> Review the imported text first. This demo uses English rules in your browser. Paste text or select a TXT file. The Flask build supports Gemini and PDF or DOCX uploads.</p>
+    <p><b>2. Check the evidence.</b> Review exact quotations. A match verifies the wording only. Classification can be wrong. Client answers are applied locally to the selected topics.</p>
+    <p><b>3. Refine and export.</b> Resolve conflicts and missing details, approve priorities, then edit and export. Projects are stored only when you choose Save project and consent.</p>
+  </div>
+  <h3>Readiness calculation</h3>
+  <p>Each topic earns full points when confirmed, half when unclear and zero when missing. Add the six scores for a total out of 100.</p>
+  <div id="weights">
+    
+      <div><span>Project objective</span><b id="weight-objective">20 pts</b></div>
+    
+      <div><span>Scope &amp; deliverables</span><b id="weight-scope">24 pts</b></div>
+    
+      <div><span>Timeline</span><b id="weight-timeline">16 pts</b></div>
+    
+      <div><span>Target audience</span><b id="weight-audience">14 pts</b></div>
+    
+      <div><span>Budget</span><b id="weight-budget">12 pts</b></div>
+    
+      <div><span>Acceptance criteria</span><b id="weight-acceptance">14 pts</b></div>
+    
+  </div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

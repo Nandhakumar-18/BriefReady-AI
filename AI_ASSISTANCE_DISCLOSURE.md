@@ -10,7 +10,7 @@ The project owner supplied the objectives, technology choices, Round 2 prioritie
 
 When configured and selected, Google Gemini classifies source segments into six categories. The server validates the structure and exact quotations. Application code calculates scores, checks basic conflicts and constructs the draft. Human reviewers control priority approvals, answers, manual edits and optional saving.
 
-Local rules mode runs English pattern matching without Gemini. The interface identifies the active mode. A provider failure is surfaced to the user. A local result is never labeled as a Gemini response.
+Local rules mode runs English pattern matching without Gemini. The interface identifies the active mode. A provider failure is surfaced to the user. A local result is never labeled as a Gemini response. Codex also assisted with the browser-only GitHub Pages demonstration, its tests and preparation of the Round 2 report.
 
 ## Testing disclosure
 

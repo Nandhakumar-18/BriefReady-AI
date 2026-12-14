@@ -43,6 +43,7 @@ for (const [title,description,requestText] of samples) {
 }
 
 async function api(path, options = {}) {
+  if (window.briefReadyDemo) return window.briefReadyDemo.api(path,options);
   const response = await fetch("/api/" + path, {...options,signal:AbortSignal.timeout(30000)});
   if (response.status === 204) return null;
   if (response.ok && path === "pdf") return response.blob();

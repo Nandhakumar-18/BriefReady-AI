@@ -2,7 +2,13 @@
 
 Turn a client message or document into a reviewable project brief. Each extracted requirement points to supplied wording. Unknowns become clarification questions. A reviewer can approve priorities, edit the draft, export PDF or TXT and optionally save a project.
 
-**Quick demo** · Open [the local app](http://127.0.0.1:5050/) with Flask running. Select **Local rules → Examples → Event booking platform → Analyze request**. No login or API key is needed for that path.
+**[Try the working demo](https://nandhakumar-18.github.io/BriefReady-AI/)** · Select **Examples → Event booking platform → Analyze request**. No login or API key is needed.
+
+### Public demo and full project
+
+The public GitHub Pages demo uses browser-side English rules, the shared dashboard and the same scoring weights. It supports paste, samples, TXT upload, clarification, priorities, a checklist, local browser history and PDF/TXT export. Use fictional data. Its PDF writer supports a limited character set. Choose TXT for other scripts.
+
+Run Flask for Gemini integration, PDF and DOCX input, SQLite history and ReportLab export. The Python engine is the reference implementation. The browser demo ports its rules to JavaScript and can differ on edge cases. Run `python build_demo.py` with the project environment to regenerate the static template, patterns and assets after changes. The browser adapter is maintained in `docs/demo.js`. Check it with `node --test tests/demo.test.cjs`.
 
 ## Start the demo
 
