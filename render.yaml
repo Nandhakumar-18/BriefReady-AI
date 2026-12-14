@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: briefready-ai
+    plan: free
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 2 --timeout 75 app:app
+    healthCheckPath: /health
+    autoDeployTrigger: "off"
+    envVars:
+      - key: SECURE_COOKIE
+        value: "1"
+      - key: PYTHON_VERSION
+        value: 3.14.0
+      - key: PUBLIC_DEMO
+        value: "1"
