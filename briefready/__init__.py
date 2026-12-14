@@ -1,5 +1,8 @@
 import os
+from collections import deque
 from io import BytesIO
+from threading import Lock
+from time import monotonic
 
 from flask import Flask, Request, jsonify, render_template, request, send_file
 from pydantic import ValidationError
@@ -25,6 +28,8 @@ def create_app(config=None):
         MAX_CONTENT_LENGTH=LIMIT + 16 * 1024,
         MAX_FORM_PARTS=2,
         PUBLIC_DEMO=os.getenv("PUBLIC_DEMO") == "1",
+        PAGES_ORIGIN=os.getenv("PAGES_ORIGIN", "").rstrip("/"),
+        GEMINI_HOURLY_LIMIT=int(os.getenv("GEMINI_HOURLY_LIMIT", "30")),
         HISTORY_PATH=os.getenv("HISTORY_PATH") or os.path.join(app.instance_path, "projects.sqlite3"),
         SECURE_COOKIE=os.getenv("SECURE_COOKIE") == "1",
         GEMINI_API_KEY=os.getenv("GEMINI_API_KEY", "").strip(),
@@ -35,15 +40,29 @@ def create_app(config=None):
     if app.config["PUBLIC_DEMO"]:
         app.config["GEMINI_API_KEY"] = ""
 
+    calls = deque()
+    call_lock = Lock()
+
+    def from_pages():
+        return (request.endpoint in {"analysis", "capabilities"} and
+                bool(app.config["PAGES_ORIGIN"]) and
+                request.headers.get("Origin") == app.config["PAGES_ORIGIN"])
+
     @app.before_request
     def limit_request():
         if request.endpoint != "upload":
             request.max_content_length = 640 * 1024 if request.endpoint in ("history.save", "pdf") else 96 * 1024
-        if request.method in ("POST", "DELETE") and request.headers.get("Sec-Fetch-Site") == "cross-site":
+        if (request.method in ("POST", "DELETE") and request.headers.get("Sec-Fetch-Site") == "cross-site"
+                and not from_pages()):
             return jsonify(error="Use the request form on this site."), 403
 
     @app.after_request
     def protect(response):
+        if from_pages():
+            response.headers["Access-Control-Allow-Origin"] = app.config["PAGES_ORIGIN"]
+            response.headers["Access-Control-Allow-Headers"] = "Content-Type"
+            response.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
+            response.vary.add("Origin")
         response.headers.update({
             "Content-Security-Policy": (
                 "default-src 'self'; base-uri 'none'; object-src 'none'; "
@@ -63,6 +82,10 @@ def create_app(config=None):
     @app.get("/health")
     def health():
         return {"status": "ok"}
+
+    @app.get("/api/capabilities")
+    def capabilities():
+        return {"app": "BriefReady-AI", "gemini": bool(app.config["GEMINI_API_KEY"])}
 
     @app.errorhandler(413)
     def too_large(_):
@@ -100,6 +123,14 @@ def create_app(config=None):
             return jsonify(error="Enter 3–8,000 characters and keep each answer under 701 characters."), 400
         if data.mode == "gemini" and not app.config["GEMINI_API_KEY"]:
             return jsonify(error="Gemini is not configured. Choose Local rules or set GEMINI_API_KEY."), 503
+        if data.mode == "gemini" and data.receipt is None:
+            with call_lock:
+                now = monotonic()
+                while calls and calls[0] <= now - 3600:
+                    calls.popleft()
+                if len(calls) >= app.config["GEMINI_HOURLY_LIMIT"]:
+                    return jsonify(error="Demo limit reached. Use Local rules or try later."), 429
+                calls.append(now)
         try:
             return jsonify(analyze(data, app.config))
         except AnalysisError as exc:
