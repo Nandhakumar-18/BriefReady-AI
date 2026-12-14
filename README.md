@@ -1,5 +1,7 @@
 # BriefReady AI · Round 2
 
+[Live project](https://nandhakumar-18.github.io/BriefReady-AI/) · [Round 2 project report (PDF)](docs/BriefReady-AI-Round-2.pdf) · [Completed features](COMPLETED_FEATURES.md) · [Test report](TEST_REPORT.md)
+
 Turn a client message or document into a reviewable project brief. Each extracted requirement points to supplied wording. Unknowns become clarification questions. A reviewer can approve priorities, edit the draft, export PDF or TXT and optionally save a project.
 
 **[Try the working demo](https://nandhakumar-18.github.io/BriefReady-AI/)** · Select **Examples → Event booking platform → Analyze request**. No login or API key is needed.

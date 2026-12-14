@@ -35,6 +35,8 @@ node --check briefready/static/projects.js
 
 ## Browser checks
 
+On 14 December, the public GitHub Pages demo loaded without authentication. The event example produced 60 points, three possible conflicts and a highlighted April 15 quotation. Applying scope, timeline and budget answers raised the score to 86. Acceptance criteria remained missing. The downloaded PDF was rendered and visually checked. The table below records the earlier Flask browser checks.
+
 | Scenario | Observed outcome |
 | --- | --- |
 | Fictional TXT import | The first chooser session was interrupted. A fresh session imported the file, showed a preview, scored 66 and downloaded TXT |
