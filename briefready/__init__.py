@@ -32,7 +32,8 @@ def create_app(config=None):
         GEMINI_HOURLY_LIMIT=int(os.getenv("GEMINI_HOURLY_LIMIT", "30")),
         HISTORY_PATH=os.getenv("HISTORY_PATH") or os.path.join(app.instance_path, "projects.sqlite3"),
         SECURE_COOKIE=os.getenv("SECURE_COOKIE") == "1",
-        GEMINI_API_KEY=os.getenv("GEMINI_API_KEY", "").strip(),
+        GEMINI_API_KEY=os.getenv("GEMINI_API_KEY", "").strip().removeprefix(
+            "GEMINI_API_KEY=").strip().strip("\"'“”").strip(),
         GEMINI_MODEL=os.getenv("GEMINI_MODEL") or "gemini-3.1-flash-lite",
     )
     if config:

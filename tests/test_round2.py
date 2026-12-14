@@ -229,6 +229,23 @@ def test_provider_failure_local_is_explicit(client,monkeypatch,exc,expected):
     assert analysis(client)["mode"] == "local"
 
 
+@pytest.mark.parametrize("code,message,expected", [
+    (400, "API_KEY_INVALID", "rejected the Gemini key"),
+    (403, "reported as leaked", "blocked"),
+    (403, "forbidden", "permissions"),
+    (404, "missing", "model is unavailable"),
+])
+def test_safe_provider_diagnostics(client,monkeypatch,code,message,expected):
+    from google.genai import models
+    client.application.config["GEMINI_API_KEY"] = "test-only"
+    def fail(*args,**kwargs):
+        raise type("Error",(Exception,),{"code":code})(message + " private-example")
+    monkeypatch.setattr(models.Models,"generate_content",fail)
+    response = client.post("/api/analyze",json={"request":REQUEST,"mode":"gemini"})
+    assert response.status_code == 502 and expected in response.json["error"]
+    assert "private-example" not in response.text
+
+
 def test_gemini_misclassification_requires_review(client,monkeypatch):
     from briefready import gemini
     from briefready.schema import Extraction

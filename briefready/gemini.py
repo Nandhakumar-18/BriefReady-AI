@@ -2,6 +2,7 @@ import hashlib
 import json
 
 from itsdangerous import BadData, URLSafeSerializer
+from pydantic import ValidationError
 
 from .schema import Extraction
 
@@ -80,12 +81,32 @@ def extract(sentences, key, model):
             )
             return Extraction.model_validate_json(response.text)
     except Exception as exc:
-        if getattr(exc, "code", None) == 429 or getattr(exc, "status_code", None) == 429:
+        code = getattr(exc, "code", None) or getattr(exc, "status_code", None)
+        if code == 429:
             raise QuotaError("Gemini quota reached. Try later or use Local rules.") from exc
         if (isinstance(exc, TimeoutError) or "timeout" in type(exc).__name__.lower()
                 or getattr(exc, "code", None) in (408, 504)):
             raise ProviderTimeout("Gemini timed out. Retry or use Local rules.") from exc
-        raise AnalysisError(
-            "Gemini could not return a valid analysis. Check your key, model and quota, "
-            "then retry or select Local rules."
-        ) from exc
+        # Match known provider failures internally. Never forward raw error text.
+        detail = str(exc).lower()
+        if "reported as leaked" in detail:
+            reason = "Google blocked the Gemini key as exposed. Replace it on the server."
+        elif "api_key_invalid" in detail or "api key not valid" in detail or code == 401:
+            reason = "Google rejected the Gemini key. Check the server credential."
+        elif "location is not supported" in detail:
+            reason = "Gemini is unavailable in the server region."
+        elif "billing" in detail or "free tier" in detail:
+            reason = "Gemini project billing or free tier access needs review."
+        elif code == 403:
+            reason = "Google denied Gemini access. Check API permissions and key restrictions."
+        elif code == 404:
+            reason = "The configured Gemini model is unavailable for this project."
+        elif code == 400:
+            reason = "Gemini rejected the request format or project configuration."
+        elif isinstance(exc, ValidationError):
+            reason = "The Gemini response did not match the required structure."
+        elif code in (500, 502, 503):
+            reason = "Gemini is temporarily unavailable."
+        else:
+            reason = "The Gemini client could not complete the analysis."
+        raise AnalysisError(reason + " Retry or use Local rules.") from exc
